@@ -2,6 +2,16 @@
 
 It's a proof of concept on making an Advance Wars clone. The assets are taken from [GridLock](https://github.com/Codename-Recon/Gridlock)
 
-It's still in a really early stage of the game, I simply created some autotiler to build the maps, and starting with the units. But here it is an screenshot:
+
+## Screenshots
 
 ![Screenshot of the map](docs/map-screenshot.png)
+
+## Status
+It's still an early development, but the following is the current status:
+
+* Units can move based on the cost of the tile
+* Units with the capture action can capture buildings
+* A game & a map can be loaded from the corresponding files (right now map is only loaded from assets)
+* Buildings capture the color on capture
+* Basic turns
