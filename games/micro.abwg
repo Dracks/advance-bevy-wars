@@ -1,0 +1,11 @@
+version=1
+map="maps/micro.abwm"
+current_player=1
+players=[
+	{id=1, money=1000},
+	{id=2, money=1000},
+]
+[units]
+1x1={type="infantry", owner=1}
+1x2={type="infantry", owner=1, action_done=true}
+3x3={type="infantry", owner=2}

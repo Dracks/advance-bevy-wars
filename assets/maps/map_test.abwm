@@ -1,0 +1,40 @@
+version=1
+width=20
+height=17
+terrain = [
+    ["p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p"],
+    ["p", "r", "r", "r", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p"],
+    ["p", "r", "r", "r", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p"],
+    ["p", "r", "r", "r", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p"],
+    ["p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p"],
+    ["p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p"],
+    ["p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p"],
+    ["p", "s", "s", "B", "p", "r", "r", "r", "r", "r", "p", "p", "s", "s", "s", "p", "B", "B", "B", "p"],
+    ["p", "B", "s", "B", "p", "r", "p", "r", "p", "r", "p", "p", "s", "p", "s", "p", "B", "p", "B", "p"],
+    ["p", "s", "s", "B", "p", "r", "r", "r", "r", "r", "p", "p", "s", "s", "s", "p", "B", "B", "B", "p"],
+    ["p", "p", "p", "r", "p", "r", "p", "r", "p", "r", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p"],
+    ["p", "p", "p", "r", "r", "r", "r", "r", "r", "r", "p", "m", "p", "p", "p", "m", "m", "m", "p", "p"],
+    ["p", "p", "p", "s", "s", "s", "p", "p", "p", "m", "p", "p", "p", "p", "p", "m", "m", "m", "p", "p"],
+    ["p", "s", "s", "s", "s", "s", "p", "p", "p", "m", "p", "m", "m", "m", "p", "m", "m", "m", "p", "p"],
+    ["p", "s", "s", "s", "s", "s", "p", "p", "p", "m", "p", "p", "p", "p", "p", "p", "p", "p", "p", "f"],
+    ["p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "f", "f"],
+    ["p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "p", "f", "f"],
+]
+max_players=4
+[buildings]
+20x1 = { type="headquarters"}
+20x2 = { type="factory"}
+20x3 = { type="city"}
+# 20x4 = { type="port"}
+20x5 = { type="comtower"}
+20x6 = { type = "airport"}
+1x1 = {type="city"}
+3x1 = {owner=1, type="headquarters"}
+
+[units]
+2x2 = {type="infantry", owner=1}
+1x1 = {type="infantry", owner=1}
+17x16 = {type="infantry", owner=1}
+10x10 = { type= "reccon", owner=1}
+11x10 = { type= "reccon", owner=2}
+10x11 = { type= "reccon", owner=3}

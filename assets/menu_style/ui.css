@@ -1,19 +1,24 @@
-@font-face {
-    font-family: "editundo";
-    src: url("fonts/editundo.ttf");
-}
+@import "theme.css";
 
 
 :root {
-    font-family: "editundo";
 
-    color: #fff;
     position: absolute;
 }
 
-#score {
+#players {
     top: 12px;
-    right: 12px;
+    left: 12px;
+
+    * {
+        align-items: center;
+
+        &> * {
+            flex-grow: 1;
+            /* border-color: #00FF00;
+            border: 2px; */
+        }
+    }
 }
 
 #tile-info {
@@ -21,4 +26,16 @@
     bottom: 12px;
     border: 1px;
     border-color: #ccc;
+}
+
+#finish-turn {
+    bottom: 12px;
+    right: 12px;
+    border: 1px;
+    border-color: #ccF;
+}
+
+#select-menu{
+    align-items: center;
+    justify-content: center;
 }

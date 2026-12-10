@@ -11,28 +11,39 @@ members = [
 
 [workspace.dependencies]
 auto-tiler = { path = "crates/auto-tiler"}
-bevy = { version = "0.19.1", features = ["dynamic_linking", "bevy_dev_tools"] }
+abw-files = { path = "crates/abw-files" }
+clap = { version = "4.6.7", features = ["derive"] }
+ui_helpers = { path = "crates/ui_helpers" }
+bevy = { version = "0.20.1", features = ["dynamic_linking", "bevy_dev_tools"] }
+thiserror = "2.0.17"
+serde = { version = "1.0.229", features = ["derive"] }
+toml = "0.9.8"
 
 
 [dependencies]
 auto-tiler = { workspace = true }
+abw-files = { workspace = true }
 bevy = { workspace = true }
-bevy-inspector-egui = { version = "0.37.0", optional = true }
-bevy_flair = "0.8.0"
+# bevy-inspector-egui = { version = "0.38.0", optional = true }
+bevy_flair = "0.9.0"
+# bevy_flair = { git = "https://github.com/eckz/bevy_flair.git", rev="97c1c437350044ca6d623dbbcd1cc06e253928e1" }
+clap = { workspace = true }
 rand = "0.9.2"
-ui_helpers = { git = "https://github.com/Dracks/bevy-helpers.git", rev="3bb5f07abd87238a6ef44832b5e21e5b7b6cd9be" }
+ui_helpers = { workspace = true }
+# ui_helpers = { git = "https://github.com/Dracks/bevy-helpers.git", rev="3bb5f07abd87238a6ef44832b5e21e5b7b6cd9be" }
 # ui_helpers = { path="../bevy_tools/crates/ui_helpers" }
-assets_helper = { git = "https://github.com/Dracks/bevy-helpers.git", rev="3bb5f07abd87238a6ef44832b5e21e5b7b6cd9be" }
-thiserror = "2.0.17"
-toml = "0.9.8"
+# assets_helper = { git = "https://github.com/Dracks/bevy-helpers.git", rev="3bb5f07abd87238a6ef44832b5e21e5b7b6cd9be" }
+pathfinding = "4.16.0"
+anyhow = "1.0.104"
 
 [build-dependencies]
-assets_generator = { git = "https://github.com/Dracks/bevy-helpers.git", rev="3bb5f07abd87238a6ef44832b5e21e5b7b6cd9be" }
+assets_generator = { path = "crates/assets_generator" }
 
 [features]
 default = ["bevy/dynamic_linking"]
-bevy-inspector-egui = ["dep:bevy-inspector-egui"]
-debug = ["bevy-inspector-egui", "bevy/track_location"]
+# bevy-inspector-egui = ["dep:bevy-inspector-egui"]
+debug = ["bevy/debug", "bevy/track_location"]
+hot-reload = ["bevy/file_watcher"]
 
 
 # Enable a small amount of optimization in the dev profile.

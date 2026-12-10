@@ -1,0 +1,30 @@
+version=1
+type="reccon"
+name="Reccon"
+price=4000
+
+[movement]
+fuel=70
+
+[movement.costs]
+plain=12
+forest=15
+road=8
+
+[[weapons]]
+damages={
+	soldier= 100,
+	light= 10,
+	medium= 5,
+	heavy= 1,
+}
+
+
+[[actions]]
+type="movement"
+phase=1
+points=50
+
+[[actions]]
+type="attack"
+phase=2

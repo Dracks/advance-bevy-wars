@@ -1,16 +1,18 @@
 use bevy::prelude::*;
 use bevy_flair::FlairPlugin;
+use clap::Parser;
 
 mod animations;
 mod assets;
-mod board;
+mod cli;
+mod game;
 mod interactive;
-mod matrix;
 mod menus;
 mod ui;
 
 use crate::{
-    board::{BoardPlugin, ShowBoard},
+    cli::Cli,
+    game::{GamePlugin, ShowBoard},
     menus::MenusPlugin,
 };
 
@@ -37,28 +39,24 @@ fn main() {
     .init_state::<GameState>()
     .add_computed_state::<ShowBoard>()
     .add_plugins((
-        BoardPlugin,
+        GamePlugin,
         crate::ui::UiPlugin,
         crate::animations::AnimationPlugin,
         MenusPlugin,
     ))
     .add_systems(Startup, setup);
 
+    let cli = Cli::parse();
+    if let Err(err) = cli.apply(&mut app) {
+        bevy::log::error!(
+            "Error with cli parameters, app will continue ignoring them: {:?}",
+            err
+        );
+    };
+
     app.run();
 }
 
 fn setup(mut commands: Commands) {
     commands.spawn((Camera2d, Transform::default()));
-}
-
-impl ComputedStates for ShowBoard {
-    type SourceStates = Option<GameState>;
-
-    fn compute(sources: Self::SourceStates) -> Option<Self> {
-        match sources {
-            Some(GameState::InGame) => Some(ShowBoard),
-            Some(GameState::InEditor) => Some(ShowBoard),
-            _ => None,
-        }
-    }
 }

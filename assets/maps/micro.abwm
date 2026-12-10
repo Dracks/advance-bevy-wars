@@ -1,0 +1,12 @@
+version=1
+width=3
+height=3
+terrain=[
+	["p", "p", "p"],
+	["p", "p", "p"],
+	["p", "p", "p"],
+]
+max_players= 2
+
+[buildings]
+2x2 = { type="city" }

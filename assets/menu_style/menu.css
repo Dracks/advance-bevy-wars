@@ -1,13 +1,8 @@
-@font-face {
-    font-family: "editundo";
-    src: url("fonts/editundo.ttf");
-}
+@import "theme.css";
 
 :root {
-    font-family: "editundo";
-    font-size: 40.0;
+    font-size: 40.0px;
 
-    color: #fff;
 
     width: 100%;
     height: 100%;
@@ -21,25 +16,8 @@
 }
 
 
-
-#vertical_panel {
-    flex-direction: column;
-    padding: 5px
-}
-
-button,
-.button {
-    padding: 5px;
-    &:hover {
-        color: #0cc;
-    }
-    &:focus {
-        color: #0cc;
-    }
-}
-
 #title {
-    font-size: 80.0;
+    font-size: 80.0px;
 }
 
 #game_over {
@@ -73,7 +51,7 @@ button,
     & > #explanation {
         width: 50%;
         padding: 5px;
-        font-size: 30;
+        font-size: 30px;
         border: 1px;
         border-color: #0CC;
     }

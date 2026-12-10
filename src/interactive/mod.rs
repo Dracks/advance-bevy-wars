@@ -1,16 +1,24 @@
+use std::fmt::Display;
+
+use abw_files::PlayerId;
 use bevy::prelude::*;
 
-use crate::board::Terrain;
-
-pub type PlayerId = u8;
-pub type CapturePoints = u8;
-
-#[derive(Component, Debug, Clone, Copy, Deref, DerefMut)]
+#[derive(Component, Default, Eq, PartialEq, Debug, Clone, Copy, Deref, DerefMut, Hash)]
 pub struct BoardPos(pub UVec2);
 
+impl Display for BoardPos {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "({},{})", self.0.x, self.0.y)
+    }
+}
 impl BoardPos {
     pub fn get_screen_pos(&self, layer: i32) -> Vec3 {
         vec3((self.x * 32) as f32, (self.y * 32) as f32, layer as f32)
+    }
+
+    pub fn get_relative_screen_pos(&self, rel: &BoardPos, layer: i32) -> Vec3 {
+        let result = self.0.as_vec2() - rel.0.as_vec2();
+        vec3(result.x * 32., result.y * 32., layer as f32)
     }
 }
 
@@ -26,19 +34,37 @@ impl From<UVec2> for BoardPos {
     }
 }
 
-#[derive(Component, Debug, PartialEq, Clone, Copy)]
-pub struct Owner(pub PlayerId);
-
-#[derive(Component, Debug, PartialEq, Clone, Copy)]
-pub struct Life(pub u8);
-
-impl Life {
-    pub fn new() -> Self {
-        Self(100)
+impl From<IVec2> for BoardPos {
+    fn from(value: IVec2) -> Self {
+        Self(value.as_uvec2())
     }
 }
 
-#[derive(Component, Debug)]
+impl From<BoardPos> for UVec2 {
+    fn from(value: BoardPos) -> Self {
+        value.0
+    }
+}
+
+#[derive(Component, Debug, PartialEq, Clone, Copy, Deref)]
+pub struct Owner(pub PlayerId);
+
+impl Owner {
+    pub fn is_ally(&self, other: &Owner) -> bool {
+        self.0 == other.0
+    }
+}
+
+#[derive(Component, Debug, PartialEq, Clone, Copy)]
+pub struct HealthComp(pub u8);
+
+/* impl HealthComp {
+    pub fn new() -> Self {
+        Self(100)
+    }
+} */
+
+/* #[derive(Component, Debug)]
 pub struct Capturable {
     points: CapturePoints,
     current: Option<Capture>,
@@ -87,9 +113,8 @@ impl Capture {
     fn new(pending: CapturePoints, player: PlayerId) -> Self {
         Self { pending, player }
     }
-}
+} */
 
 #[derive(Component, Debug, Clone, Copy)]
 // Will be nice to be able to force to have owner
 pub struct Income(pub u32);
-

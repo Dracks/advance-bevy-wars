@@ -1,0 +1,33 @@
+version=1
+type="infantry"
+name="Infantry"
+price=1000
+
+[movement.costs]
+plain=10
+forest=10
+road=10
+mountain=15
+
+[[weapons]]
+
+[weapons.damages]
+soldier= 100
+light= 10
+medium= 5
+heavy= 1
+
+[[actions]]
+type="movement"
+phase=1
+points=30
+
+
+[[actions]]
+type="attack"
+phase=2
+
+
+[[actions]]
+type="capture"
+phase=2

@@ -1,0 +1,14 @@
+[package]
+name = "abw-files"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+toml =  { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+clap = { workspace = true }
+
+[[bin]]
+name="validator"
+path="bin/validator.rs"

@@ -1,0 +1,44 @@
+// Project-local debug tasks
+//
+// For more documentation on how to configure debug tasks,
+// see: https://zed.dev/docs/debugger
+[
+  {
+    "adapter": "CodeLLDB",
+    "label": "test-mod dalek",
+    "env": {
+      "LD_LIBRARY_PATH": "/home/dracks/Documents/devel/rust/advance-bevy-wars/target/debug/deps/"
+    },
+    "build": {
+      "label": "test-mod ",
+      "command": "cargo",
+      "args": [
+        "test",
+        "--package",
+        "auto-tiler",
+        "--test",
+        "auto-tiler",
+        "--no-run",
+        "--",
+        "''",
+        "--show-output"
+      ],
+      "env": {
+        "RUSTC_TOOLCHAIN": "/home/dracks/.rustup/toolchains/stable-x86_64-unknown-linux-gnu",
+      },
+      "cwd": "$ZED_WORKTREE_ROOT",
+      "use_new_terminal": false,
+      "allow_concurrent_runs": false,
+      "reveal": "always",
+      "reveal_target": "dock",
+      "hide": "never",
+      "tags": ["dalek"],
+      "shell": "system",
+      "show_summary": false,
+      "show_command": true,
+    },
+    "sourceLanguages": [
+      "rust"
+    ]
+  }
+]

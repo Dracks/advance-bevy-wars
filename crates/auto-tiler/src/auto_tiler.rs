@@ -33,8 +33,8 @@ impl<I: std::fmt::Debug, T: Eq + Clone + std::fmt::Debug + Hash> TileDefinition<
         self
     }
 
-    pub fn matches<D: AsMask>(&self, neighbors: &Vec<Neighbor<T, D>>) -> bool {
-        if self.rules.len() == 0 {
+    pub fn matches<D: AsMask>(&self, neighbors: &[Neighbor<T, D>]) -> bool {
+        if self.rules.is_empty() {
             return true;
         }
         let result = self.rules.iter().any(|possibility| {
@@ -65,9 +65,7 @@ impl<T: Eq + Clone + std::fmt::Debug + Hash, I: Copy + std::fmt::Debug> AutoTile
     }
 
     pub fn get_tile<P, D: AsMask>(&self, board: &impl BoardTrait<T, P, D>, pos: P) -> Option<I> {
-        let Some(terrain) = board.get(&pos) else {
-            return None;
-        };
+        let terrain = board.get(&pos)?;
         let neighbors = board.get_neighbors(&pos, D::ALL.iter().as_slice());
         let tile = self
             .tiles
